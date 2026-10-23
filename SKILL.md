@@ -22,7 +22,8 @@ README.md（範圍）、PROTOCOL.md（評估規則）、LOG.md（時間序紀錄
    - 現有規則中哪些是**階段性**的（「先只做 X」）、這次是否放寬、放寬條件；哪些是**硬限制**（資料唯讀、對外發布、改目標）
 3. 寫 PROTOCOL.md：怎麼判斷一個做法有用、評估指令、已知的評估漏洞。上一次的可沿用。
    寫定後不改；真的要改，在檔尾追加並寫理由
-4. 開 branch `autoexp/<YYYYMMDD>`，在起點打 tag `autoexp-start-<YYYYMMDD>`；PROTOCOL 指定的評估腳本與原始資料 `chmod a-w`
+4. 若工作目錄有未 commit 的修改，問使用者要先 commit 到主線還是先擱置（不要帶進 autoexp 的 branch）。
+   開 branch `autoexp/<YYYYMMDD>`，在起點打 tag `autoexp-start-<YYYYMMDD>`；PROTOCOL 指定的評估腳本與原始資料 `chmod a-w`
 5. 用 Skill 工具呼叫 `loop`，參數 `/autoexp`（不帶間隔，由你依背景工作的進度自行安排喚醒），開始續跑。
    之後每次喚醒都會以 `/autoexp` 回到這份指示
 
