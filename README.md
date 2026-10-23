@@ -1,0 +1,29 @@
+# autoexp
+
+讓 Claude Code 在一段時間內（例如一整夜）自主做研究迭代的 skill：自己發想、實驗、判斷、記錄，人只在開場定範圍、收尾看結果。
+
+設計上盡量少規則，只補上實際跑過後發現 agent 自己會漏掉的事：
+- 開場前把評估規則寫定，之後不偷換指標
+- 區分「階段性限制」與「硬限制」，前者可以在條件達到時自己放寬
+- 重要結論交給不帶 context 的 subagent 獨立驗證（自評會偏向正面）
+- 背景工作用 `job` 指令管理，看得出卡住的工作，不用 ps 比對字串
+- 狀態都在檔案與 git，context 被壓縮也能接回來
+
+## 安裝
+
+```bash
+ln -s <本 repo> <你的專案>/.claude/skills/autoexp
+```
+
+## 過夜執行的前提（skill 管不到，要先設好）
+
+- **權限不會跳確認**：專案的 `.claude/settings.local.json` 設 `"defaultMode": "bypassPermissions"`（或啟動時用對應的權限模式）。危險指令改用 PreToolUse hook 擋，不靠確認提示
+- **session 不會被關掉**：在 tmux／screen 裡開 Claude Code，SSH 斷線也不影響
+
+## 使用
+
+1. 在專案中輸入 `/autoexp`：和 agent 一起寫好範圍（README，含截止時間）與評估規則（PROTOCOL），開 branch、打 tag
+2. 開場完成後 agent 會自己啟動 `/loop`，之後不用再輸入任何指令，跑到截止或 token 用完為止
+3. 回來看 `autoexp/<日期>/REVIEW.md`，決定要合併哪些成果
+
+每次執行的紀錄放在專案的 `autoexp/<日期>/`（README、PROTOCOL、LOG、REVIEW、jobs/），屬於專案，不屬於本 repo。
