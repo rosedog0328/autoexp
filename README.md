@@ -18,6 +18,13 @@ ln -s <本 repo> <你的專案>/.claude/skills/autoexp
 ## 過夜執行的前提（skill 管不到，要先設好）
 
 - **權限不會跳確認**：專案的 `.claude/settings.local.json` 設 `"defaultMode": "bypassPermissions"`（或啟動時用對應的權限模式）。危險指令改用 PreToolUse hook 擋，不靠確認提示
+- **hook 不回 ask**：bypassPermissions 下，hook 回 `permissionDecision: "ask"` 仍會停下來等人。回 ask 的 hook 要在 `$CLAUDE_PROJECT_DIR/autoexp/.unattended_until`（epoch 秒，開場時寫入）未過期時改回 `deny`：
+  ```bash
+  U="$CLAUDE_PROJECT_DIR/autoexp/.unattended_until"
+  [ -f "$U" ] && [ "$(date +%s)" -lt "$(tr -dc 0-9 < "$U")" ] && DECISION=deny
+  ```
+  直接擋下（exit 2 或 deny）的 hook 不用改。把 `autoexp/.unattended_until` 加進 `.gitignore`
+- **會跳確認的工具加進 allow**：至少 `Monitor`、`ScheduleWakeup`
 - **session 不會被關掉**：在 tmux／screen 裡開 Claude Code，SSH 斷線也不影響
 
 ## 使用
