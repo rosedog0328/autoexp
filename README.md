@@ -8,6 +8,7 @@
 - 重要結論交給不帶 context 的 subagent 獨立驗證（自評會偏向正面）
 - 背景工作用 `job` 指令管理，看得出卡住的工作，不用 ps 比對字串
 - 狀態都在檔案與 git，context 被壓縮也能接回來
+- 內圈沿瓶頸做深，外圈定期依資料裡的「意外」選方向；選方向交給不讀紀錄的新 subagent，避免接著自己的思路越走越窄（語意收斂，見 Kong et al. 2026, *Nature Machine Intelligence*, arXiv 2605.17193）
 
 ## 安裝
 
@@ -29,7 +30,7 @@ ln -s <本 repo> <你的專案>/.claude/skills/autoexp
 
 ## 使用
 
-1. 在專案中輸入 `/autoexp`：和 agent 一起寫好範圍（README，含截止時間）與評估規則（PROTOCOL），開 branch、打 tag
+1. 在專案中輸入 `/autoexp`：agent 擬好範圍（README）與評估規則（PROTOCOL），只問截止時間、目標等必要的事；之後開 branch、打 tag
 2. 開場完成後 agent 會自己啟動 `/loop`，之後不用再輸入任何指令，跑到截止或 token 用完為止
 3. 回來看 `autoexp/<日期>/REVIEW.md`，決定要合併哪些成果
 
