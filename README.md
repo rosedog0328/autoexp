@@ -8,7 +8,7 @@
 - 重要結論交給不帶 context 的 subagent 獨立驗證（自評會偏向正面）
 - 背景工作用 `job` 指令管理，看得出卡住的工作，不用 ps 比對字串
 - 狀態都在檔案與 git，context 被壓縮也能接回來
-- 內圈沿瓶頸做深，外圈定期依資料裡的「意外」選方向；選方向交給不讀紀錄的新 subagent，避免接著自己的思路越走越窄（語意收斂，見 Kong et al. 2026, *Nature Machine Intelligence*, arXiv 2605.17193）
+- 內圈沿瓶頸做深，外圈定期依資料裡的「預期落空」選方向；選方向交給不讀紀錄的新 subagent，避免接著自己的思路越走越窄（語意收斂，見 Kong et al. 2026, *Nature Machine Intelligence*, arXiv 2605.17193）
 
 ## 安裝
 
